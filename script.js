@@ -1,4 +1,5 @@
 const spinner = document.getElementById('loading-spinner');
+spinner.classList.add('hidden');
 
 // Required: Use async/await OR .then() for API calls
 // Required: Use try/catch OR .catch() for error handling
@@ -25,7 +26,8 @@ async function displayBorders(country){
 async function searchCountry(countryName) {
     try {
         // Show loading spinner
-        spinner.classList.remove('hidden');
+        spinner.style.display = "block";
+        //spinner.classList.remove('hidden');
         // Fetch country data // Example API call
         const response = await fetch(`https://restcountries.com/v3.1/name/${countryName}?fullText=true`);
         const data = await response.json();
@@ -37,6 +39,7 @@ async function searchCountry(countryName) {
         
         // Fetch bordering countries
         if (country.borders) {
+            document.getElementById('bordering-countries').innerHTML = ""; // Clear previous borders
             for (const code of country.borders) {
                 const borderResponse = await fetch(`https://restcountries.com/v3.1/alpha/${code}?fullText=true`);
                 const borderData = await borderResponse.json();
@@ -54,9 +57,7 @@ async function searchCountry(countryName) {
         document.getElementById('error-message').innerHTML = `<p>Error: ${error.message}</p>`;
     } finally {
         // Hide loading spinner
-        setTimeout(()=>{
-            spinner.classList.add('hidden');
-        },2000);
+        spinner.style.display = "none";
     }
 }
 

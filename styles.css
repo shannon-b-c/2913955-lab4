@@ -1,6 +1,11 @@
 .spinner {
     /* Your styling */
-    color: #37854e;
+    color: black;
+    border: solid #37854e;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border-top: solid white;
     animation: spin 1s linear infinite; /* Required */
 }
 
@@ -12,6 +17,7 @@
 .country-card{
     background-color: rgb(147, 214, 147);
     padding: 20px;
+    text-align: center;
     /*other visible styling*/
 }
 
@@ -40,4 +46,9 @@
 img {
     width: 120px;
     height: auto;
+}
+
+h2 {
+    color: #286339;
+    font-size: xx-large;
 }
