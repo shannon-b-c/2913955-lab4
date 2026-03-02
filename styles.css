@@ -1,5 +1,6 @@
 .spinner {
     /* Your styling */
+    color: #37854e;
     animation: spin 1s linear infinite; /* Required */
 }
 
@@ -9,21 +10,34 @@
 }
 
 .country-card{
-    background-color: ;
-    padding: ;
+    background-color: rgb(147, 214, 147);
+    padding: 20px;
     /*other visible styling*/
 }
 
 .border-grid{
-    display: grid; /* or display: flex */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
     /* Additional layout properties */
+    border-style: double;
+    border-color: #37854e;
+    border-width: 10px;
+    margin: 20px 0;
 }
 
 .error{
-    color: /* error color */;
-    /* Additional styling */
+    background-color: rgb(228, 147, 147);
+    color: black;
+    text-align: center;
+    padding: 4px;
 }
 
 .hidden{
     display: none;
+}
+
+img {
+    width: 120px;
+    height: auto;
 }
